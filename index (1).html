@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080f1d">
+<title>LAPD MDT — Mobile Data Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d18;--panel:#0e1a2c;--panel2:#0a1424;--line:#223653;--gold:#e0b653;--gold2:#f4d17e;--text:#edf3ff;--muted:#91a4bf;--green:#43c58a;--red:#e36b76;--blue:#55b8e8;--shadow:0 16px 42px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#19304e 0,transparent 55%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111a28;font-weight:800;cursor:pointer;transition:.15s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}.secondary{background:#20324b;color:#eaf1fc;border:1px solid #344a68}.danger{background:#a83d4b;color:#fff}.hidden{display:none!important}.wrap{max-width:1450px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(110deg,#101e33ee,#0c1729ee);box-shadow:var(--shadow);margin-bottom:16px}.brand{display:flex;align-items:center;gap:14px;min-width:0}.seal{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#f5d989,#c99a3f);color:#152238;border:4px double #263b58;font-weight:900;font-size:12px;box-shadow:0 0 0 3px #d5ad5b33}.brand h1{font-size:clamp(14px,2vw,21px);margin:0 0 5px;letter-spacing:.04em}.brand small{color:var(--muted);font-size:12px}.userbox{display:flex;align-items:center;gap:12px;flex:none}.useridentity{text-align:right;font-size:13px;font-weight:800}.useridentity small{display:block;color:var(--gold);font-weight:700;margin-top:4px}.avatar{width:40px;height:40px;border-radius:12px;background:#1b2c45;border:1px solid #344b6b;display:grid;place-items:center;font-size:19px}.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:8px;border:1px solid var(--line);border-radius:15px;background:#0b1628;margin-bottom:16px}.tabs button{background:transparent;color:#cbd8eb;border:1px solid transparent}.tabs button.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#101827}.panel{background:linear-gradient(145deg,#101d31,#0c1728);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px;min-width:0}.panel h2,.panel h3{margin-top:0}.muted{color:var(--muted)}.small{font-size:12px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:800}.dashboard-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,.85fr);gap:16px}.welcome{padding:26px}.welcome h2{font-size:clamp(25px,4vw,42px);margin:0 0 8px}.gold{color:var(--gold)}.welcome p{color:#c3d0e3;margin:0}.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.stat{padding:17px;border-radius:14px;border:1px solid var(--line);background:#0a1525}.stat .label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:26px;margin-top:8px}.stat .symbol{float:right;font-size:20px;color:var(--gold)}.info-list{display:grid;gap:0}.info-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #21334d}.info-row:last-child{border:0}.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #43c58a66}.activity{display:grid;gap:0}.activity-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #21334d}.activity-item:last-child{border:0}.activity-icon{width:30px;height:30px;border-radius:9px;background:#1a2b44;display:grid;place-items:center;flex:none}.activity-item b{font-size:13px}.activity-item small{display:block;color:var(--muted);margin-top:4px}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:12px;color:#aabbd2;font-weight:800}.field input,.field select,.field textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #344a68;background:#081321;color:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.status{padding:11px 13px;border-radius:10px;background:#172941;color:#dce8f8;margin:12px 0;font-size:13px}.notice{font-size:12px;color:#e8c879;line-height:1.55}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #243650;white-space:nowrap}th{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.06em}td{color:#d9e3f2}.pill{display:inline-block;font-size:10px;padding:5px 8px;border-radius:20px;background:#263a54;color:#dbe7f8}.pill.good{background:#143c32;color:#8ce0b8}.pill.bad{background:#48232c;color:#ffabb2}.offence{display:flex;align-items:center;gap:10px;padding:11px;background:#0a1525;border:1px solid #263951;border-radius:10px;margin:7px 0}.offence input{width:auto}.offence span:nth-child(2){flex:1}.login{max-width:450px;margin:8vh auto;padding:26px}.login .seal{margin:0 auto 15px;width:66px;height:66px}.login h2{text-align:center}.login .muted{text-align:center}.login button{width:100%;margin-top:5px}.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.section-head h2{margin:0}.admin-tools{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:850px){.dashboard-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wrap{padding:10px}.top{align-items:flex-start;padding:13px}.seal{width:46px;height:46px}.brand{gap:9px}.brand small{font-size:10px}.userbox{gap:6px}.useridentity{font-size:11px}.avatar{display:none}.top .secondary{padding:9px}.tabs{gap:5px}.tabs button{font-size:11px;padding:10px}.panel{padding:15px}.welcome{padding:19px}.stat{padding:13px}.stat strong{font-size:22px}.split{grid-template-columns:1fr}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+  <div class="brand"><div class="seal">LAPD</div><div><h1>LOS ANGELES POLICE DEPARTMENT</h1><small>Mobile Data Terminal · ER:LC Roleplay</small></div></div>
+  <div id="userbox" class="userbox hidden"><div class="useridentity"><span id="toplogin"></span><small id="toprole"></small></div><div class="avatar">♟</div><button class="secondary" onclick="logout()">Wyloguj</button></div>
+</header>
+
+<section id="login" class="panel login">
+  <div class="seal">LAPD</div><h2>Logowanie do MDT</h2><p class="muted">Zaloguj się danymi otrzymanymi od administratora.</p>
+  <div class="field"><label>LOGIN</label><input id="loginname" autocomplete="username" placeholder="Wpisz login"></div>
+  <div class="field"><label>HASŁO</label><input id="password" type="password" autocomplete="current-password" placeholder="Wpisz hasło"></div>
+  <button id="loginbtn">Zaloguj się</button><div id="loginmsg" class="status hidden"></div>
+  <p class="notice">Panel przeznaczony do gry roleplay. Nie używaj prawdziwych haseł ani danych osobowych.</p>
+</section>
+
+<section id="app" class="hidden"><nav class="tabs" id="tabs"></nav><section id="view"></section></section>
+</main>
+<script>
+/* KONFIGURACJA SUPABASE */
+const SUPABASE_URL="https://vyrdiroteuyeewnqmjap.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_Bn3aDa8ONQwCErZxMwD12g_RicWF0gH";
+/* Wpisz e-mail konta administratora z Supabase Auth. Nie wpisuj tu hasła. */
+const ADMIN_EMAIL="WSTAW_TUTAJ_EMAIL_ADMINA";
+
+let sb=null,profile=null,tab="dashboard",offences=[];
+const $=id=>document.getElementById(id);
+function msg(el,s){el.textContent=s;el.classList.remove("hidden")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function emailFor(login){const clean=login.trim().toLowerCase();return clean==="admin"?ADMIN_EMAIL.trim().toLowerCase():clean+"@lapd.local"}
+function ready(){return SUPABASE_URL.startsWith("https://")&&SUPABASE_ANON_KEY&&!ADMIN_EMAIL.startsWith("WSTAW_")&&ADMIN_EMAIL.includes("@")}
+function client(){if(!sb)sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);return sb}
+$("loginbtn").onclick=async()=>{if(!ready()){msg($("loginmsg"),"Uzupełnij ADMIN_EMAIL w konfiguracji pliku index.html.");return}
+ const login=$("loginname").value.trim(),password=$("password").value;if(!login||!password){msg($("loginmsg"),"Wpisz login i hasło.");return}
+ $("loginbtn").disabled=true;$("loginbtn").textContent="Logowanie…";
+ try{const {error}=await client().auth.signInWithPassword({email:emailFor(login),password});if(error)throw error;await loadApp()}
+ catch(e){msg($("loginmsg"),"Nie udało się zalogować. Sprawdź login, hasło i konfigurację konta.");}
+ finally{$("loginbtn").disabled=false;$("loginbtn").textContent="Zaloguj się"}
+};
+async function loadApp(){const {data:{user}}=await client().auth.getUser();if(!user)return;
+ const {data,error}=await client().from("profiles").select("*").eq("id",user.id).single();
+ if(error||!data||!data.active){await client().auth.signOut();msg($("loginmsg"),"Konto jest nieaktywne lub nie ma profilu. Sprawdź profiles: id oraz active=true.");return}
+ profile=data;$("login").classList.add("hidden");$("app").classList.remove("hidden");$("userbox").classList.remove("hidden");$("toplogin").textContent=profile.login+" · "+(profile.badge||"bez odznaki");$("toprole").textContent=profile.role==="admin"?"Administrator":"Funkcjonariusz";
+ renderTabs();render();
+}
+function renderTabs(){let names=[["dashboard","⌂  Pulpit"],["citation","▤  Mandat / raport"],["history","⚖  Moje sprawy"]];if(profile.role==="admin")names.push(["admin","♟  Zarządzanie personelem"]);$("tabs").innerHTML=names.map(([id,n])=>`<button class="${tab===id?'active':''}" onclick="tab='${id}';renderTabs();render()">${n}</button>`).join("")}
+async function logout(){await client().auth.signOut();location.reload()}
+function render(){if(tab==="dashboard")dashboard();else if(tab==="citation")citation();else if(tab==="history")history();else if(tab==="admin"&&profile.role==="admin")admin()}
+function money(n){return Number(n||0).toLocaleString("pl-PL")}
+async function dashboard(){
+ const admin=profile.role==="admin";
+ let [caseRes,peopleRes,logRes]=await Promise.all([
+  client().from("cases").select("*").order("created_at",{ascending:false}).limit(5),
+  admin?client().from("profiles").select("id,active"):Promise.resolve({data:[]}),
+  client().from("audit_log").select("*").order("created_at",{ascending:false}).limit(5)
+ ]);
+ const cases=caseRes.data||[],logs=logRes.data||[];
+ const totalCases=admin?(await client().from("cases").select("id",{count:"exact",head:true})).count||0: (await client().from("cases").select("id",{count:"exact",head:true}).eq("officer_id",profile.id)).count||0;
+ const fineTotal=cases.reduce((a,r)=>a+Number(r.fine||0),0);
+ $("view").innerHTML=`
+ <div class="dashboard-grid">
+  <div>
+   <div class="panel welcome"><div class="eyebrow">Mobile Data Terminal / Los Angeles</div><h2>Witaj, <span class="gold">${esc(profile.login)}.</span></h2><p>Zalogowano do systemu LAPD MDT. Twoja rola: <b class="gold">${admin?"Administrator":"Funkcjonariusz"}</b>.</p></div>
+   <div class="stat-grid">
+    <div class="stat"><span class="symbol">▤</span><span class="label">${admin?"Wszystkie sprawy":"Moje sprawy"}</span><strong>${totalCases}</strong></div>
+    <div class="stat"><span class="symbol">♜</span><span class="label">Numer odznaki</span><strong>${esc(profile.badge||"—")}</strong></div>
+    <div class="stat"><span class="symbol">＄</span><span class="label">Grzywny z ostatnich 5 spraw</span><strong>${money(fineTotal)}$</strong></div>
+    <div class="stat"><span class="symbol">●</span><span class="label">Status konta</span><strong style="font-size:19px;color:var(--green)">Aktywne</strong></div>
+   </div>
+   <div class="panel"><div class="section-head"><h2>Ostatnie sprawy</h2><span class="eyebrow">Baza MDT</span></div>${tableCases(cases)}</div>
+  </div>
+  <aside class="panel"><div class="section-head"><h2>Szybkie informacje</h2><span class="gold">◆</span></div>
+   <div class="info-list"><div class="info-row"><span class="dot"></span><div><b>System online</b><div class="muted small">Połączenie z Supabase</div></div></div>
+   <div class="info-row"><span>◷</span><div><b>Data i czas</b><div class="muted small" id="clock"></div></div></div>
+   <div class="info-row"><span>♟</span><div><b>Tryb</b><div class="muted small">ER:LC Roleplay</div></div></div>
+   <div class="info-row"><span>▣</span><div><b>Uprawnienia</b><div class="muted small">${admin?"Pełny dostęp administratora":"Dostęp funkcjonariusza"}</div></div></div>
+   ${admin?`<div class="info-row"><span>♙</span><div><b>Aktywne konta</b><div class="muted small">${(peopleRes.data||[]).filter(p=>p.active).length} / ${(peopleRes.data||[]).length}</div></div></div>`:""}
+   </div>
+  </aside>
+ </div>
+ <div class="panel"><div class="section-head"><h2>Ostatnie działania</h2><span class="eyebrow">Dziennik aktywności</span></div>${activityList(logs)}</div>`;
+ $("clock").textContent=new Date().toLocaleString("pl-PL");
+}
+function activityList(rows){if(!rows.length)return '<div class="empty">Brak zarejestrowanych działań.</div>';return `<div class="activity">${rows.map(l=>`<div class="activity-item"><div class="activity-icon">◈</div><div><b>${esc(l.action||"Zdarzenie")}</b><small>${esc(l.actor_login||"Użytkownik")} · ${new Date(l.created_at).toLocaleString("pl-PL")}</small></div></div>`).join("")}</div>`}
+const seed=[["Przekroczenie prędkości","Traffic",500,0],["Niebezpieczna jazda","Traffic",800,0],["Ucieczka przed policją","Criminal",1500,6],["Kradzież pojazdu","Criminal",2000,8],["Posiadanie nielegalnej broni","Weapons",2500,10],["Zakłócanie porządku","Other",300,0]];
+async function getOffences(){const {data}=await client().from("tariff").select("*").order("category");offences=data||[];if(!offences.length)offences=seed.map((x,i)=>({id:"demo"+i,name:x[0],category:x[1],fine:x[2],jail:x[3]}))}
+async function citation(){await getOffences();$("view").innerHTML=`<div class="panel"><div class="eyebrow">Dokumentacja służbowa</div><h2>Mandat / raport</h2><div class="grid"><div class="field"><label>Osoba / podejrzany</label><input id="subject" placeholder="Nick Roblox"></div><div class="field"><label>Numer sprawy</label><input id="caseNo" placeholder="LAPD-001"></div></div><h3>Wybierz naruszenia</h3><div id="offences"></div><div class="status">Suma grzywien: <b id="fineSum">0</b> $ · Czas więzienia: <b id="jailSum">0</b> mies. <span class="muted">(1 mies. = 5 min w grze)</span></div><div class="field"><label>Notatki</label><textarea id="notes" rows="3" placeholder="Opis sytuacji…"></textarea></div><button onclick="saveCase()">Zapisz sprawę</button><div id="savemsg" class="status hidden"></div></div>`;
+ $("offences").innerHTML=["Traffic","Criminal","Weapons","Other"].map(cat=>`<h3>${cat}</h3>`+offences.filter(o=>o.category===cat).map(o=>`<label class="offence"><input type="checkbox" data-id="${esc(o.id)}" onchange="sumCase()"><span>${esc(o.name)}</span><span class="pill">${money(o.fine)}$ · ${o.jail} mies.</span></label>`).join("")).join("");sumCase()}
+function selected(){return [...document.querySelectorAll('#offences input:checked')].map(x=>offences.find(o=>String(o.id)===x.dataset.id)).filter(Boolean)}
+function sumCase(){let s=selected();$("fineSum").textContent=money(s.reduce((a,o)=>a+Number(o.fine),0));$("jailSum").textContent=s.reduce((a,o)=>a+Number(o.jail),0)}
+async function saveCase(){let subject=$("subject").value.trim(),items=selected();if(!subject||!items.length){msg($("savemsg"),"Wpisz osobę i wybierz co najmniej jedno naruszenie.");return}
+ let record={case_no:$("caseNo").value.trim(),subject,offences:items.map(o=>({name:o.name,fine:o.fine,jail:o.jail})),fine:items.reduce((a,o)=>a+Number(o.fine),0),jail:items.reduce((a,o)=>a+Number(o.jail),0),notes:$("notes").value,officer_id:profile.id,officer_login:profile.login,badge:profile.badge};
+ const {error}=await client().from("cases").insert(record);if(error){msg($("savemsg"),"Błąd zapisu: "+error.message);return}await logAction("case_created",{subject,case_no:record.case_no});msg($("savemsg"),"Sprawa zapisana.");}
+async function history(){const {data,error}=await client().from("cases").select("*").eq("officer_id",profile.id).order("created_at",{ascending:false});$("view").innerHTML=`<div class="panel"><div class="eyebrow">Dokumentacja</div><h2>Moje sprawy</h2>${error?esc(error.message):tableCases(data||[])}</div>`}
+function tableCases(rows){if(!rows.length)return '<div class="empty">Brak zapisanych spraw.</div>';return `<div class="tablewrap"><table><thead><tr><th>Data</th><th>Sprawa</th><th>Osoba</th><th>Grzywna</th><th>Więzienie</th><th>Funkcjonariusz</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.created_at?new Date(r.created_at).toLocaleString("pl-PL"):"—"}</td><td>${esc(r.case_no||"—")}</td><td>${esc(r.subject)}</td><td>${money(r.fine)}$</td><td>${r.jail||0} mies.</td><td>${esc(r.officer_login)} (${esc(r.badge||"—")})</td></tr>`).join("")}</tbody></table></div>`}
+async function admin(){$("view").innerHTML=`<div class="panel"><div class="eyebrow">Panel administracyjny</div><h2>Zarządzanie personelem</h2><p class="muted">Twórz indywidualne konta i wybieraj ich uprawnienia.</p><div class="grid"><div class="field"><label>LOGIN</label><input id="newlogin" placeholder="np. officer01"></div><div class="field"><label>HASŁO</label><input id="newpass" type="password" placeholder="min. 8 znaków"></div><div class="field"><label>NUMER ODZNAKI</label><input id="newbadge" placeholder="np. 214"></div><div class="field"><label>ROLA</label><select id="newrole"><option value="officer">Policjant</option><option value="admin">Administrator</option></select></div></div><button onclick="createUser()">Utwórz konto</button><div id="adminmsg" class="status hidden"></div></div><div class="panel"><h2>Lista kont</h2><div id="people">Ładowanie…</div></div><div class="panel"><h2>Ostatnie działania</h2><div id="logs">Ładowanie…</div></div><div class="panel"><h2>Wszystkie sprawy</h2><div id="allcases">Ładowanie…</div></div>`;
+ await loadPeople();await loadLogs();await loadAllCases()}
+async function invokeAdmin(fn,body){const {data:{session}}=await client().auth.getSession();const res=await fetch(SUPABASE_URL+"/functions/v1/"+fn,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token,"apikey":SUPABASE_ANON_KEY},body:JSON.stringify(body)});let j=await res.json();if(!res.ok)throw new Error(j.error||"Błąd serwera");return j}
+async function createUser(){try{let result=await invokeAdmin("admin-create-user",{login:$("newlogin").value.trim(),password:$("newpass").value,badge:$("newbadge").value.trim(),role:$("newrole").value});msg($("adminmsg"),"Utworzono konto: "+result.login+" · "+result.role);$("newlogin").value=$("newpass").value=$("newbadge").value="";await loadPeople()}catch(e){msg($("adminmsg"),e.message)}}
+async function loadPeople(){let {data,error}=await client().from("profiles").select("*").order("created_at");$("people").innerHTML=error?esc(error.message):`<div class="tablewrap"><table><tr><th>Login</th><th>Odznaka</th><th>Rola</th><th>Status</th><th>Akcje</th></tr>${(data||[]).map(p=>`<tr><td>${esc(p.login)}</td><td>${esc(p.badge||"—")}</td><td><select id="role-${p.id}"><option value="officer" ${p.role==="officer"?"selected":""}>Policjant</option><option value="admin" ${p.role==="admin"?"selected":""}>Administrator</option></select></td><td><span class="pill ${p.active?"good":"bad"}">${p.active?"Aktywne":"Zablokowane"}</span></td><td class="actions"><button class="secondary" onclick="updatePerson('${p.id}','role')">Zapisz rolę</button><button class="${p.active?"danger":"secondary"}" onclick="updatePerson('${p.id}','active',${!p.active})">${p.active?"Zablokuj":"Odblokuj"}</button></td></tr>`).join("")}</table></div>`}
+async function updatePerson(id,what,val){try{let body={user_id:id};if(what==="role")body.role=$("role-"+id).value;else body.active=val;await invokeAdmin("admin-update-user",body);await loadPeople()}catch(e){alert(e.message)}}
+async function loadLogs(){let {data,error}=await client().from("audit_log").select("*").order("created_at",{ascending:false}).limit(30);$("logs").innerHTML=error?esc(error.message):activityList(data||[])}
+async function loadAllCases(){let {data,error}=await client().from("cases").select("*").order("created_at",{ascending:false}).limit(100);$("allcases").innerHTML=error?esc(error.message):tableCases(data||[])}
+async function logAction(action,details={}){await client().from("audit_log").insert({actor_id:profile.id,actor_login:profile.login,badge:profile.badge,action,details})}
+</script>
+</body>
+</html>
